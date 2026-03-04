@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flavorless Sebha Electronia</title>
+</head>
+<body>
+    <center>
+        <marquee direction="right">✨ سبحان الله - الحمد لله - الله أكبر ✨</marquee>
+        <h1>📿 Sebha Electronia</h1>
+        <hr>
+        <blockquote id="dhikrText">
+            <h2>SubhanAllah</h2>
+        </blockquote>
+        <p>Total Count:</p>
+        <h1 id="countDisplay">0</h1>
+        <p>Progress towards goal (33):</p>
+        <meter id="sebhaMeter" min="0" max="33" value="0"></meter>
+        <br><br>
+        <button onclick="increment()" style="height: 100px; width: 100px;">COUNT (CLICK)</button>
+        <br><br>
+        <button onclick="resetSebha()">Reset Counter</button>
+        <hr>
+        <p>Current Mode: <abbr title="Repetitions">Reps</abbr></p>
+        <details>
+            <summary>How to use the Sebha</summary>
+            <ul>
+                <li>Click the large <strong>COUNT</strong> button to increase the number.</li>
+                <li>The progress bar will fill up as you reach 33.</li>
+                <li>When you reach 33, it will automatically reset and switch to the next Dhikr.</li>
+            </ul>
+        </details>
+        <br>
+        <p>Session Summary:</p>
+        <samp id="history">Waiting for first session...</samp>
+    </center>
+    <script>
+        let count = 0;
+        let totalCycles = 0;
+        const dhikrs = [
+            { text: "SubhanAllah"},
+            { text: "Alhamdulillah"},
+            { text: "Allahu Akbar"}
+        ];
+        let currentIdx = 0;
+        const countDisplay = document.getElementById('countDisplay');
+        const meter = document.getElementById('sebhaMeter');
+        const dhikrText = document.getElementById('dhikrText');
+        const meaningText = document.getElementById('meaning');
+        const history = document.getElementById('history');
+
+        function increment() {
+            count++;
+            if (count > 33) {
+                count = 1;
+                currentIdx++;
+                if (currentIdx >= dhikrs.length) {
+                    currentIdx = 0;
+                    totalCycles++;
+                    history.innerText = `Cycles Completed: ${totalCycles}`;
+                }   
+                dhikrText.innerHTML = `<h2>${dhikrs[currentIdx].text}</h2>`;
+                meaningText.innerText = `"${dhikrs[currentIdx].meaning}"`;
+            }   
+            updateDisplay();
+        }
+        function updateDisplay() {
+            countDisplay.innerText = count;
+            meter.value = count;
+        }
+        function resetSebha() {
+            count = 0;
+            currentIdx = 0;
+            dhikrText.innerHTML = `<h2>${dhikrs[0].text}</h2>`;
+            meaningText.innerText = `"${dhikrs[0].meaning}"`;
+            updateDisplay();
+        }
+    </script>
+</body>
+</html>
